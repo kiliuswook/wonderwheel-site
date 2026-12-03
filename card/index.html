@@ -47,7 +47,7 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
 /* top */
 .top {
-  background: radial-gradient(120% 90% at 50% 0%, #232838 0%, var(--night) 70%);
+  background: radial-gradient(50% 100% at 50% 0%, #232838 0%, var(--night) 100%);
   color: #fff;
   padding: calc(40px + env(safe-area-inset-top)) 20px 36px;
   text-align: center;
@@ -70,6 +70,7 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 
 .history { list-style: none; border-left: 2px solid var(--gold); padding-left: 18px; }
 .history li { position: relative; }
+.history li + li { margin-top: 14px; }
 .history li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--ivory); }
 .history b { display: block; font-size: 14px; color: var(--gold-deep); }
 .history span { font-weight: 600; }
@@ -94,6 +95,8 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 }
 .store svg { width: 18px; height: 18px; flex: none; }
 .store:active { transform: scale(.98); }
+.ig { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: #8a3ab9; text-decoration: none; }
+.ig svg { width: 18px; height: 18px; }
 .badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--gold-deep); background: #f3e8cf; border-radius: 999px; padding: 3px 10px; margin-top: 12px; }
 .plat { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
@@ -105,6 +108,18 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 .btn-gold { background: var(--gold); color: var(--night); }
 .btn-line { border: 1px solid rgba(255,255,255,.25); color: #fff; }
 .contact__info { margin-top: 22px; font-size: 12.5px; color: #9a9da6; line-height: 1.75; }
+/* tablet / PC */
+.top, .contact { box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); }
+@media (min-width: 820px) {
+  .page { max-width: 960px; }
+  .top { padding-top: 64px; padding-bottom: 56px; }
+  .top__lead { font-size: 30px; }
+  .sec { padding: 48px 24px 8px; }
+  .about p, .history { max-width: 680px; }
+  .apps { grid-template-columns: 1fr 1fr; align-items: start; }
+  .contact { padding-left: 24px; padding-right: 24px; }
+  .contact__btns { grid-template-columns: 1fr 1fr; max-width: 560px; }
+}
 </style>
 </head>
 <body>
@@ -132,6 +147,9 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
   <div class="sec__title"><h2>연혁</h2><span lang="en">History</span></div>
   <ol class="history">
     <li><b>2026. 10</b><span>주식회사 원더휠 창립</span><small lang="en">WONDERWHEEL Co., Ltd. founded</small></li>
+    <li><b>2026. 11</b><span>주파수 출시</span><small lang="en">Jupasu launched</small></li>
+    <li><b>2026. 12</b><span>냠냠 미로, 내 아이의 MBTI 출시</span><small lang="en">Nyam Nyam Maze and My Child&rsquo;s MBTI launched</small></li>
+    <li><b>2026. 12</b><span>리보컬 빌리지 출시 (브레인데크 공동 개발)</span><small lang="en">ReVocal Village launched, co-developed with Braindeck</small></li>
   </ol>
 </section>
 
@@ -151,6 +169,7 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
           <a class="store" href="https://play.google.com/store/apps/details?id=app.jupasu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.4-9.7-9.4-9.7Zm10.6 8.5 2.8-2.9L6.1 1.3c-.3-.2-.7-.2-1-.1l9.7 9.6Zm0 2.4-9.7 9.6c.3.1.7.1 1-.1l11.5-6.6-2.8-2.9Zm4.3-4.5-3 3.1 3 3.1 3-1.7c.9-.5.9-1.4 0-1.9l-3-2.6Z"/></svg>Google Play</a>
           <a class="store" href="https://apps.apple.com/kr/app/id6835754375" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>App Store</a>
         </div>
+        <a class="ig" href="https://www.instagram.com/jupasu.wonderwheel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1Zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>@jupasu.wonderwheel</a>
       </div>
     </article>
 
@@ -166,6 +185,7 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
           <a class="store" href="https://play.google.com/store/apps/details?id=kr.co.wonderwheel.childmbti" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.4-9.7-9.4-9.7Zm10.6 8.5 2.8-2.9L6.1 1.3c-.3-.2-.7-.2-1-.1l9.7 9.6Zm0 2.4-9.7 9.6c.3.1.7.1 1-.1l11.5-6.6-2.8-2.9Zm4.3-4.5-3 3.1 3 3.1 3-1.7c.9-.5.9-1.4 0-1.9l-3-2.6Z"/></svg>Google Play</a>
           <a class="store" href="https://apps.apple.com/kr/app/id6836670196" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>App Store</a>
         </div>
+        <a class="ig" href="https://www.instagram.com/childmbti.wonderwheel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1Zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>@childmbti.wonderwheel</a>
       </div>
     </article>
 
@@ -181,6 +201,7 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
           <a class="store" href="https://play.google.com/store/apps/details?id=com.wonderwheel.nyamnyammaze" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.4-9.7-9.4-9.7Zm10.6 8.5 2.8-2.9L6.1 1.3c-.3-.2-.7-.2-1-.1l9.7 9.6Zm0 2.4-9.7 9.6c.3.1.7.1 1-.1l11.5-6.6-2.8-2.9Zm4.3-4.5-3 3.1 3 3.1 3-1.7c.9-.5.9-1.4 0-1.9l-3-2.6Z"/></svg>Google Play</a>
           <a class="store" href="https://apps.apple.com/kr/app/id6836493972" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>App Store</a>
         </div>
+        <a class="ig" href="https://www.instagram.com/nyamnyammaze/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1Zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>@nyamnyammaze</a>
       </div>
     </article>
 
